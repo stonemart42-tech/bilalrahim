@@ -1,7 +1,7 @@
 /* Bilal Rahim portfolio — service worker.
    Works whether this file sits in assets/ or at the site root:
    the app root is derived from the registration scope. */
-var CACHE = 'bilal-portfolio-v3';
+var CACHE = 'bilal-portfolio-v4';
 var SCOPE = self.registration.scope;
 var ROOT = SCOPE.replace(/assets\/$/, '');
 
