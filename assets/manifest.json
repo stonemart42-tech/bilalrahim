@@ -1,0 +1,65 @@
+{
+  "background_color": "#ffffff",
+  "categories": [
+    "education",
+    "business"
+  ],
+  "description": "Portfolio of Bilal Rahim, Full-Stack Computer Science student (3rd semester). Contact via WhatsApp, phone or email.",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "../index.html",
+  "lang": "en",
+  "name": "Bilal Rahim \u2014 Portfolio",
+  "scope": "../",
+  "short_name": "Bilal Rahim",
+  "shortcuts": [
+    {
+      "description": "WhatsApp, phone and email",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Contact Bilal",
+      "short_name": "Contact",
+      "url": "../index.html#contact"
+    },
+    {
+      "description": "Bilal's projects",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Projects",
+      "short_name": "Projects",
+      "url": "../index.html#projects"
+    }
+  ],
+  "start_url": "../index.html?source=pwa",
+  "theme_color": "#ffffff"
+}
