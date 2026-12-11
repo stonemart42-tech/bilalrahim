@@ -115,8 +115,31 @@
   .hero-lead strong{color:var(--ink)}
   .buttons{display:flex;gap:12px;flex-wrap:wrap}
   #install-btn[hidden]{display:none}
-  .install-hint{margin:14px 0 0;font-size:14.5px;color:var(--muted);max-width:34em}
-  .install-hint[hidden]{display:none}
+  .install-help{
+    margin-top:18px;background:#fff;border:1.5px solid #f3c9a8;border-radius:var(--radius);
+    padding:20px 22px;box-shadow:0 16px 36px rgba(234,88,12,.10);max-width:36em;
+  }
+  .install-help[hidden]{display:none}
+  .install-help h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+  .install-help > p{margin:0 0 16px;font-size:14.5px;color:var(--muted)}
+  .install-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .install-cols h4{margin:0 0 10px;font-size:14px;color:var(--orange-dark)}
+  .install-steps{margin:0;padding:0;list-style:none;counter-reset:install-step}
+  .install-steps li{
+    position:relative;counter-increment:install-step;
+    padding:0 0 10px 34px;font-size:14.5px;line-height:1.5;color:#403a34;
+  }
+  .install-steps li:last-child{padding-bottom:0}
+  .install-steps li::before{
+    content:counter(install-step);position:absolute;left:0;top:0;
+    width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;
+    display:grid;place-items:center;font-size:12.5px;font-weight:800;line-height:1;
+  }
+  .install-steps strong{color:var(--ink)}
+  @media (max-width:560px){
+    .install-cols{grid-template-columns:1fr;gap:18px}
+    .install-help{padding:18px}
+  }
   @media (display-mode:standalone){
     header{padding-top:env(safe-area-inset-top,0px)}
   }
@@ -635,12 +658,33 @@
           </a>
           <a class="btn btn-outline" href="mailto:mbilalrahim29@gmail.com">Send email</a>
           <a class="btn btn-outline" href="tel:+923038203171">Call me</a>
-          <button class="btn btn-outline" id="install-btn" type="button" hidden>
+          <button class="btn btn-outline" id="install-btn" type="button" aria-expanded="false" aria-controls="install-help">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Install app
           </button>
         </div>
-        <p class="install-hint" id="install-hint" hidden>To install: tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>.</p>
+        <div class="install-help" id="install-help" hidden>
+          <h3>Add this site to your home screen</h3>
+          <p>It will open like an app, with its own icon. Follow the steps for your phone:</p>
+          <div class="install-cols">
+            <div>
+              <h4>Android</h4>
+              <ol class="install-steps">
+                <li>Tap the browser <strong>menu</strong> (the three dots).</li>
+                <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+                <li>Tap <strong>Install</strong> or <strong>Add</strong> to confirm.</li>
+              </ol>
+            </div>
+            <div>
+              <h4>iPhone</h4>
+              <ol class="install-steps">
+                <li>Tap the <strong>Share</strong> button.</li>
+                <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+                <li>Tap <strong>Add</strong> to confirm.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
         <dl class="hero-facts">
           <div><dt>Degree</dt><dd>Computer Science</dd></div>
           <div><dt>Semester</dt><dd>3rd semester</dd></div>
@@ -1043,40 +1087,64 @@
     });
 
     // ---- PWA: install button + service worker ----
+    // The Install app button is always visible on the page. Clicking it
+    // shows the browser's install popup when one is available; otherwise
+    // (iPhone, or a browser that has not offered installation) it opens
+    // step-by-step Add to Home Screen instructions instead.
     var installBtn = document.getElementById('install-btn');
-    var installHint = document.getElementById('install-hint');
+    var installHelp = document.getElementById('install-help');
     var deferredPrompt = null;
     var isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
                        window.navigator.standalone === true;
-    var isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent) ||
-                (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
 
-    if(installBtn && !isStandalone){
-      // Chrome / Edge / Samsung Internet: show the button when installable.
-      window.addEventListener('beforeinstallprompt', function(e){
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.hidden = false;
-      });
-      // iOS has no install prompt, so the button explains Add to Home Screen.
-      if(isIOS) installBtn.hidden = false;
-
-      installBtn.addEventListener('click', function(){
-        if(deferredPrompt){
-          deferredPrompt.prompt();
-          deferredPrompt.userChoice.then(function(choice){
-            if(choice.outcome === 'accepted') installBtn.hidden = true;
-            deferredPrompt = null;
-          });
-        } else if(installHint){
-          installHint.hidden = !installHint.hidden;
-        }
-      });
-      window.addEventListener('appinstalled', function(){
+    if(installBtn){
+      if(isStandalone){
+        // Already running as the installed app, so there is nothing to install.
         installBtn.hidden = true;
-        if(installHint) installHint.hidden = true;
-        deferredPrompt = null;
-      });
+        if(installHelp) installHelp.hidden = true;
+      } else {
+        installBtn.hidden = false;
+
+        // Chrome / Edge / Samsung Internet offer installation through this
+        // event. Keep it so the button can show the popup when clicked.
+        window.addEventListener('beforeinstallprompt', function(e){
+          e.preventDefault();
+          deferredPrompt = e;
+        });
+
+        installBtn.addEventListener('click', function(){
+          if(deferredPrompt){
+            var promptEvent = deferredPrompt;
+            deferredPrompt = null;
+            // BeforeInstallPromptEvent's own install popup (not window.prompt).
+            var showInstallPopup = promptEvent.prompt.bind(promptEvent);
+            showInstallPopup();
+            promptEvent.userChoice.then(function(choice){
+              if(choice.outcome === 'accepted'){
+                installBtn.hidden = true;
+                if(installHelp) installHelp.hidden = true;
+                installBtn.setAttribute('aria-expanded', 'false');
+              }
+            }).catch(function(){});
+          } else if(installHelp){
+            installHelp.hidden = !installHelp.hidden;
+            installBtn.setAttribute('aria-expanded', installHelp.hidden ? 'false' : 'true');
+            if(!installHelp.hidden){
+              // The panel can open below the fold on a phone, so bring it
+              // into view — otherwise the tap looks like it did nothing.
+              var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              installHelp.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest'});
+            }
+          }
+        });
+
+        window.addEventListener('appinstalled', function(){
+          installBtn.hidden = true;
+          if(installHelp) installHelp.hidden = true;
+          installBtn.setAttribute('aria-expanded', 'false');
+          deferredPrompt = null;
+        });
+      }
     }
 
     if('serviceWorker' in navigator){

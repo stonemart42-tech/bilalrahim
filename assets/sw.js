@@ -1,19 +1,15 @@
 /* Bilal Rahim portfolio — service worker.
    Works whether this file sits in assets/ or at the site root:
    the app root is derived from the registration scope. */
-var CACHE = 'bilal-portfolio-v4';
+var CACHE = 'bilal-portfolio-v5';
 var SCOPE = self.registration.scope;
 var ROOT = SCOPE.replace(/assets\/$/, '');
 
 var PRECACHE = [
   ROOT,
   ROOT + 'index.html',
-  ROOT + 'assets/bilal.jpg',
   ROOT + 'assets/manifest.json',
-  ROOT + 'assets/icon-192.png',
-  ROOT + 'assets/icon-512.png',
-  ROOT + 'assets/icon-maskable-512.png',
-  ROOT + 'assets/apple-touch-icon.png'
+  ROOT + 'assets/icon.svg'
 ];
 
 self.addEventListener('install', function (event) {
