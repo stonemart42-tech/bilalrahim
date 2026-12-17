@@ -302,6 +302,36 @@
     background:#f0fdf4;border:1px solid #bbf7d0;padding:11px 15px;border-radius:12px;
   }
   .toast.show{display:block}
+  .qr-card{
+    max-width:380px;margin:52px auto 0;text-align:center;
+    background:#fff;border:2px solid var(--orange);border-radius:24px;
+    padding:34px 32px 30px;box-shadow:0 20px 44px rgba(234,88,12,.12);
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  }
+  .qr-card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(234,88,12,.17)}
+  .qr-card h3{
+    margin:0 0 6px;font-size:22px;font-weight:800;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .qr-card h3 svg{color:var(--orange);flex:0 0 auto}
+  .qr-card p{margin:0 0 22px;color:var(--muted);font-size:15px}
+  .qr-card .qr-img{
+    display:block;width:208px;height:208px;margin:0 auto;padding:14px;background:#fff;
+    border:1px solid var(--line);border-radius:18px;
+  }
+  .qr-card .qr-img img{width:100%;height:100%}
+  .qr-card .qr-link{
+    display:inline-block;margin-top:22px;text-decoration:none;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:16px;font-weight:700;color:var(--orange-dark);
+    background:var(--orange-soft);padding:9px 20px;border-radius:999px;
+    transition:background .25s var(--ease),color .25s var(--ease);
+  }
+  .qr-card .qr-link:hover{background:var(--orange);color:#fff}
+  @media (max-width:560px){
+    .qr-card{margin-top:40px;padding:28px 22px 26px}
+    .qr-card .qr-img{width:184px;height:184px}
+  }
 
   footer{border-top:1px solid var(--line);padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14.5px}
@@ -947,6 +977,14 @@
           </a>
         </div>
       </div>
+      <div class="qr-card">
+        <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>Scan to open my portfolio</h3>
+        <p>Point your phone camera at the code — no typing needed.</p>
+        <a class="qr-img" href="https://bilalrahim.vercel.app/" target="_blank" rel="noopener" aria-label="Open Bilal Rahim's portfolio at bilalrahim.vercel.app">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhAAAAIQCAIAAABfYsDeAAAKQUlEQVR4nO3dMXIttxFAUVHFhSj2CrT/yCtw7J2M46+AvigRxW7NOQvgw8zD4y0k6I/neX4DgP/n959eAAA7CAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQfN7+gD/+9eftj3iV//7n3z+9hL/ldD+cPu+0/Xb7+9r+vNPWv93t/eaEAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAcn0exqnt8x5OTZsHcHtexdtM+363f1/b139q2v5xwgAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBk3D+PUtPvip93Xf/v9THv/p06/r+3zQrav/9S0/bn9fTphAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQrJ+HwS7T5k9Mm5dw+3mnvX92ccIAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACAxD4Nf3J5nMG2+wu35EG+b58E/mxMGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgDJ+nkYt+clvM3t+Qq35z1Mm59x27T5JdNM+762c8IAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACAZNw9j+/37292eVzHN7Xkb2//+NNv323ZOGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJNfnYWy/f/9tzG/YZfv72b7+t3HCACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAg+Xie5+oHTJuvsN20+QHT3v/b3s+05z01bf/ctv37csIAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACC5Pg/j1LT78bffX397Hsmpt81H2b7+t5n2e5/2+3XCACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAg+fzpBfxd2++vP7X9eaet/zbv52vmf3xt2n5wwgAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIPl4nuen1/CL7ffj376/3nyFr91+P9Pev9/L16bNp5m2f045YQCQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkFyfh7F9PsH2v8/Xts9LOGV/fm3a+5/GCQOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgGT9PIzbpt2PP209b3P7/W83bT+fmrb/p/3/dMIAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACBZPw9j2n3x0+ZVTHs/p7av/9T25522fvM2vpcTBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAyedPL+Cvps3PuG37+qfN/zg1bb9t3w+ntu+fU9PmhZxywgAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIPl4nuen1/CL7ff73zZtPsRt0+YBnJo272H7PIbbpn1f0zhhAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQfN7+gGn3799ez/bnnWb7+t/2/U5bz6nbv/dT0/6fOGEAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJBcn4cxzbT5FtPmB3g/32vaPINp73/aeqa5vR9OOWEAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJB8PM9z9QOmzQM4ZR7Az9o+n2Pafj71tue9bfv7dMIAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACBZPw/DvIrv9bb5ENv3z9v2523b3+ft35cTBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAyfV5GPysafMVpv39U9PmZ9w27f2fmjav4jbzMAAYQTAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgOTz9ge87T76207vu789f+JtzHv4XtvnbZzavn4nDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAkuvzME5tvy/+1O15Brf//vZ5G7fnMbxt3sOpac97ez3Tfo+nnDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEjGzcM4NW2+wrT7/U/dXv+0+Rnbn3fa/IZpv8fbps1Tuc0JA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOAZP08DL7X9vv9p80POH0/0+ZbbJ/vcmr7/rnNCQOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgMQ8DH4x7f79afMhbv/92/NFps0veZvt80icMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASNbPw5h2X/w00+ZJTJvHMO398LVp39e0/XybEwYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAMm4eRjb74uf5vb9/qfeNm9g2vqnvf+37bft83ucMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASD6e5/npNQCwgBMGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAMn/AG7sKzEOLQuBAAAAAElFTkSuQmCC" alt="QR code that opens Bilal Rahim's portfolio at bilalrahim.vercel.app" width="528" height="528" />
+        </a>
+        <a class="qr-link" href="https://bilalrahim.vercel.app/" target="_blank" rel="noopener">bilalrahim.vercel.app</a>
+      </div>
     </div>
   </section>
 
@@ -1129,7 +1167,7 @@
     // gentle reveal as sections scroll into view
     if(!reduceMotion && 'IntersectionObserver' in window){
       var revealEls = document.querySelectorAll(
-        '.section-head, .about-copy, .profile-card, .learn-row, .timeline li, .project-card, .project-foot, .contact-copy, .contact-card'
+        '.section-head, .about-copy, .profile-card, .learn-row, .timeline li, .project-card, .project-foot, .contact-copy, .contact-card, .qr-card'
       );
       revealEls.forEach(function(el, i){
         el.classList.add('reveal');
