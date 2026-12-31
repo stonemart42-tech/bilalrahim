@@ -730,6 +730,16 @@ section{padding-top:72px;padding-bottom:72px}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 footer{background:#1c1917;color:#fff}
 footer a{color:#fb923c}
+
+/* Glassmorphism client 2027 */
+body{background:linear-gradient(135deg,#fff7ed,#ffffff 45%,#ffedd5)}
+.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:24px;box-shadow:0 20px 50px rgba(234,88,12,.14);padding:28px}
+.services{max-width:1100px;margin:40px auto;padding:0 20px}
+.services h2{text-align:center}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:24px}
+.svc-grid .glass{text-align:center}.svc-grid b{font-size:20px}
+.hire-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:999;background:#ea580c;color:#fff;text-align:center;padding:16px;border-radius:999px;font-weight:900;text-decoration:none;box-shadow:0 16px 40px rgba(234,88,12,.4)}
+@media(min-width:800px){.hire-bar{display:none}}
 </style>
 </head>
 <body>
@@ -878,7 +888,7 @@ footer a{color:#fb923c}
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects">
+  <section class="services" id="services"><h2>I build fast, modern websites for businesses</h2><div class="svc-grid"><div class="glass"><b>Business Sites</b><p>Clean. Fast. Professional.</p></div><div class="glass"><b>Online Stores</b><p>Sell online, beautifully.</p></div><div class="glass"><b>Landing Pages</b><p>One page. Full impact.</p></div><div class="glass"><b>React Apps</b><p>Modern. Smooth. Alive.</p></div></div><p style="text-align:center;margin-top:24px"><a class="btn" href="https://wa.me/923038203171?text=Assalam-o-Alaikum%20Bilal%2C%20I%20want%20a%20website.%20Let%27s%20talk." target="_blank" rel="noopener">Hire me on WhatsApp</a></p></section><section id="projects">
     <div class="wrap">
       <div class="section-head">
         <span class="num">04</span><h2>Projects</h2>
@@ -1638,5 +1648,5 @@ footer a{color:#fb923c}
 })();
 </script>
 
-</body>
+<a class="hire-bar" href="https://wa.me/923038203171?text=Assalam-o-Alaikum%20Bilal%2C%20I%20want%20a%20website." target="_blank" rel="noopener">Hire me on WhatsApp</a></body>
 </html>
